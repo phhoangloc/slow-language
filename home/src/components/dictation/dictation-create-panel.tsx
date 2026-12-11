@@ -11,7 +11,6 @@ import {
   isMp3OrMp4File,
   isYoutubeLink,
   NOT_MP3_MESSAGE,
-  NOT_SAVED_MESSAGE,
   previewError,
   YOUTUBE_LINK_MESSAGE,
 } from "@/lib/dictation/messages";
@@ -200,7 +199,6 @@ export function DictationCreatePanel() {
           >
             {result.name}
           </button>
-          <p className="font-serif text-[17px] text-muted italic">{NOT_SAVED_MESSAGE}</p>
         </section>
       ) : null}
 

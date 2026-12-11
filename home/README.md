@@ -2,7 +2,7 @@
 
 The public home site of "slow language". Next.js (App Router), TypeScript and Tailwind CSS. The layout and components follow the Claude Design project "Slow English". The site reads the backend URL from `.env.local` and runs on port **3000**.
 
-In this release the site has the header, footer and theme toggle, and on `/` the create area (YouTube link, file upload, a preview that is not saved) and the list of saved dictations. Other pages (writing, video, archive, sign-in) are not built yet; see `docs/spec/product-requirements.md` OQ-08 to OQ-10.
+In this release the site has the header, footer and theme toggle, and on `/` the create area (YouTube link, file upload, a preview that is not saved) and no list of saved dictations. The saved-dictation page `/dictation/<slug>` is removed for now and will be added again later. Other pages (writing, video, archive, sign-in) are not built yet; see `docs/spec/product-requirements.md` OQ-08 to OQ-10.
 
 ## Setup
 
@@ -41,7 +41,7 @@ src/
 ├── app/            layout (fonts, header, footer), globals.css (design tokens), page.tsx (home), dictation/[slug]/ (one saved dictation)
 ├── components/
 │   ├── layout/     site-header, site-footer, theme-toggle (client component)
-│   ├── dictation/  create-panel (link, file, preview), saved-dictations, dictation-view, sentence-list
+│   ├── dictation/  create-panel (link, file, preview), dictation-view, sentence-modal, sentence-list
 │   ├── home/       hero, content-empty
 │   └── ui/         button, card, badge, wordmark
 ├── lib/
@@ -54,7 +54,7 @@ tests/              api-client.test.ts, env.test.ts, dictation-messages.test.ts,
 
 After a create, the created name opens a modal with the sentences; each sentence has a play icon (FR-97, FR-98). A YouTube preview plays from the server copy `audioUrl`, a file preview from the browser copy.
 
-The home page has a dictation area (DICTATION-06): create a subtitle from a YouTube link or an mp3/mp4 file without saving it, and the list of saved dictations. Each saved dictation opens at `/dictation/<slug>` with its audio and sentences. These pages call the public `/api/v1/dictations` endpoints and need no login.
+The home page has a dictation area (DICTATION-06): create a subtitle from a YouTube link or an mp3/mp4 file without saving it, and no list of saved dictations. The saved-dictation page `/dictation/<slug>` is removed for now and will be added again later.
 
 Design tokens (colours for the light and dark theme, font stacks, radii) are defined once in `src/app/globals.css`. The theme toggle sets `data-theme` on `<html>`; the dark values override the same tokens. Components use token classes, not hex values.
 

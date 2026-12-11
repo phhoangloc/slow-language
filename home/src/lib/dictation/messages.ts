@@ -2,7 +2,6 @@ import { ApiError } from "@/lib/api/client";
 
 export const NOT_MP3_MESSAGE = "File must be an mp3 or mp4 file";
 export const DICTATION_FAILED_MESSAGE = "Something went wrong. Try again.";
-export const NOT_SAVED_MESSAGE = "The subtitle is created but not saved.";
 export const YOUTUBE_LINK_MESSAGE = "The link must be a YouTube video link.";
 export const YOUTUBE_DOWNLOAD_FAILED_MESSAGE =
   "The video could not be downloaded. Check the link and try again.";

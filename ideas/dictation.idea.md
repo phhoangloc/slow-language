@@ -87,5 +87,5 @@
   - in the list, click a sentence to play it from its start; the list closes
   - Escape closes the list first, then the modal; the modal has an X in the top-right corner
   - the modal opens with the audio playing (autoplay)
-- Saved dictations: a list of the names of the saved dictations, each linking to `/dictation/<slug>`. The area is shown only when at least one dictation is saved.
+- Saved dictations: not shown on the home page. The saved-dictation page `/dictation/<slug>` is removed for now and will be added again later.
 - Do not show a save action on the home page.

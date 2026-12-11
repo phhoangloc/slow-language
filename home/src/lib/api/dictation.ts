@@ -1,15 +1,5 @@
-import type { DictationPreview, PublicDictationDetail, PublicDictationSummary } from "@/types/api";
+import type { DictationPreview } from "@/types/api";
 import { apiRequest, apiUploadWithProgress } from "./client";
-
-/** GET /api/v1/dictations: the saved dictations, newest first (DICTATION-06, FR-93). */
-export function listDictations(): Promise<PublicDictationSummary[]> {
-  return apiRequest<PublicDictationSummary[]>("/api/v1/dictations");
-}
-
-/** GET /api/v1/dictations/:slug: one saved dictation with its subtitle (FR-93). */
-export function getDictation(slug: string): Promise<PublicDictationDetail> {
-  return apiRequest<PublicDictationDetail>(`/api/v1/dictations/${encodeURIComponent(slug)}`);
-}
 
 /**
  * POST /api/v1/dictations/preview/file: a subtitle for an mp3 or mp4, nothing saved (FR-94).

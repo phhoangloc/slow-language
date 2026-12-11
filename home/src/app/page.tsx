@@ -1,9 +1,8 @@
 import { DictationCreatePanel } from "@/components/dictation/dictation-create-panel";
-import { SavedDictations } from "@/components/dictation/saved-dictations";
 
 /**
- * Home page at `/`: the dictation area (create a subtitle without saving it, and the
- * saved dictations, DICTATION-06). It calls the public dictation API (FR-93, FR-94).
+ * Home page at `/`: the create area, which makes a subtitle without saving it (DICTATION-06,
+ * FR-94). The saved dictations are not listed here; each is still reached at `/dictation/<slug>`.
  */
 export default function HomePage() {
   return (
@@ -11,7 +10,6 @@ export default function HomePage() {
       <section className="flex min-h-screen w-full flex-col items-center justify-center">
         <div className="mx-auto flex w-full max-w-[960px] flex-col">
           <DictationCreatePanel />
-          <SavedDictations />
         </div>
       </section>
     </main>

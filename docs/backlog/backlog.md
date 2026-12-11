@@ -21,14 +21,14 @@
 | EP-16 Dictation timing (DICTATION-01 and DICTATION-03 update) | 4       | 11      | P1: 3, P2: 1           | Done (4 of 4)                         |
 | EP-17 Dictation delete (DICTATION-04)                         | 3       | 6       | P1: 2, P2: 1           | Done (3 of 3)                         |
 | EP-18 Dictation from YouTube (DICTATION-05)                   | 4       | 11      | P1: 3, P2: 1           | Done (4 of 4)                         |
-| EP-19 Public dictation on the home site (DICTATION-06)        | 11      | 25      | P1: 9, P2: 2           | Done (11 of 11)                       |
+| EP-19 Public dictation on the home site (DICTATION-06)        | 11      | 25      | P1: 9, P2: 2           | Done (9 of 9, 2 Obsolete)             |
 | EP-20 Home create and modal (DICTATION-05 Home project page) | 5 | 14 | P1: 4, P2: 1 | Done (5 of 5) |
 | EP-21 Blog creation (BLOG-01)                                  | 7       | 24      | P0: 2, P1: 4, P2: 1    | Done (7 of 7)                         |
 | EP-22 Blog view, edit and delete (BLOG-02 … BLOG-04)           | 8       | 22      | P1: 7, P2: 1           | Done (8 of 8)                         |
 | EP-14 Dictation view (DICTATION-02)                           | 5       | 12      | P1: 4, P2: 1           | Done (5 of 5)                         |
 | EP-15 Dictation edit (DICTATION-03)                           | 4       | 9       | P1: 2, P2: 1           | Done (3 of 3, 1 Obsolete)             |
 | EP-13 Dictation creation (DICTATION-01)                       | 6       | 19      | P0: 3, P1: 2, P2: 1    | Done (6 of 6)                         |
-| **Total** | **118** | **338** | P0: 42, P1: 60, P2: 15 | **117 of 117 active Done (1 Obsolete)** |
+| **Total** | **118** | **338** | P0: 42, P1: 60, P2: 15 | **115 of 115 active Done (3 Obsolete)** |
 
 ## Milestones
 
@@ -2324,6 +2324,8 @@ Tasks:
 
 #### US-90 — Home page: create preview and saved list · Epic EP-19 · Priority P1 · Estimate 5 · Status Done
 
+Note: the saved list was removed from the home page on 2026-12-11 (idea change); the create preview stays.
+
 Completed: 2026-12-11
 
 Verification note: home tests 54 pass (4 new ones for the messages: link check, file check, error mapping); typecheck, lint and `next build` pass. The panel and list were not opened in a browser, and the preview was not run live (it calls Gemini and YouTube).
@@ -2349,7 +2351,9 @@ Tasks:
 - [x] T-296 Add the saved list and the two sections on the home page; messages (home/src/components/dictation/dictation-list.tsx, home/src/app/page.tsx, home/src/lib/dictation/messages.ts)
 - [x] T-297 Tests: link check, file check, list rendering helper (home/tests/dictation-messages.test.ts)
 
-#### US-91 — Home dictation page with player and sentences · Epic EP-19 · Priority P1 · Estimate 3 · Status Done
+#### US-91 — Home dictation page with player and sentences · Epic EP-19 · Priority P1 · Estimate 3 · Status Obsolete
+
+Obsolete: removed from the home site on 2026-12-11 (idea change). The page `/dictation/<slug>` will be added again later.
 
 Completed: 2026-12-11
 
@@ -2397,6 +2401,8 @@ Tasks:
 
 #### US-93 — Home: no sentence list after create, saved list only when not empty · Epic EP-19 · Priority P1 · Estimate 1 · Status Done
 
+Note: the saved list was removed from the home page on 2026-12-11 (idea change); the rule about the list no longer applies.
+
 Completed: 2026-12-11
 
 Verification note: home typecheck, lint, 54 tests and `next build` pass. The change is from the idea file (second DICTATION-05 block: no sentences after create, saved list only when not empty). Not checked in a browser; the saved list is client-side, so its hidden state is verified by code reading only.
@@ -2418,7 +2424,9 @@ Tasks:
 - [x] T-302 Remove the sentence list from the create result and show the not-saved line (home/src/components/dictation/dictation-create-panel.tsx, home/src/lib/dictation/messages.ts)
 - [x] T-303 Render the saved-list section only when it has items (home/src/components/dictation/saved-dictations.tsx)
 
-#### US-94 — Home: dictation page at /dictation/<slug> · Epic EP-19 · Priority P1 · Estimate 1 · Status Done
+#### US-94 — Home: dictation page at /dictation/<slug> · Epic EP-19 · Priority P1 · Estimate 1 · Status Obsolete
+
+Obsolete: removed from the home site on 2026-12-11 (idea change). The route and its component were deleted; it will be added again later.
 
 Completed: 2026-12-11
 

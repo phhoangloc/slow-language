@@ -308,20 +308,21 @@ Acceptance criteria:
 
 The home page `/` has two areas (DICTATION-06):
 
-- **Create:** a YouTube link input with a round arrow button (**Create from link**) beside it; a file control labelled **Upload a file**, with an upload icon, that shows the chosen file name, and a round arrow button (**Create dictation**) beside it. A round button is hidden (`disabled:invisible`) while it is disabled. A progress bar shows while a file uploads. The buttons call the preview API (FR-94). The result shows the name, as a button, and the line "The subtitle is created but not saved.". The sentences open in a modal (FR-97). The preview is not saved (decision 2026-12-11, UA-70). It is not saved, and it is cleared on reload.
-- **Dictations:** the names of the saved dictations (FR-93), each a link to `/dictation/<slug>` (idea change, 2026-12-11). The area is shown only when at least one dictation is saved: with none saved, or while the list is loading or failed, nothing is shown (idea change, 2026-12-11).
+- **Create:** a YouTube link input with a round arrow button (**Create from link**) beside it; a file control labelled **Upload a file**, with an upload icon, that shows the chosen file name, and a round arrow button (**Create dictation**) beside it. A round button is hidden (`disabled:invisible`) while it is disabled. A progress bar shows while a file uploads. The buttons call the preview API (FR-94). The result shows the name, as a button; the home page shows no save action and no save note (idea change, 2026-12-11). The sentences open in a modal (FR-97). The preview is not saved (decision 2026-12-11, UA-70). It is not saved, and it is cleared on reload.
+- **Saved dictations:** not listed on the home page (idea change, 2026-12-11). The saved-dictation page of FR-96 is removed from the home site for now and will be added again later (idea change, 2026-12-11).
 
 Acceptance criteria:
 
 - [ ] A file that is not mp3 or mp4 is refused before upload with "File must be an mp3 or mp4 file".
 - [ ] The progress bar shows the upload percentage, then "Creating subtitle…".
 - [ ] Errors show a readable message; nothing is added to the saved list.
-- [ ] Each saved name links to `/dictation/<slug>`.
 - [ ] The create result shows no sentence list.
-- [ ] With no saved dictation the saved-list section is not rendered.
+- [ ] The home page renders no saved-dictation list.
 - [ ] Every enabled icon button shows a pointer on hover; a disabled round button is hidden, not greyed out.
 
-### FR-96 Home dictation page
+### FR-96 Home dictation page (removed for now)
+
+Removed from the home site on 2026-12-11 (idea change). It will be added again later; the rules below are kept for that.
 
 `/dictation/<slug>` shows one saved dictation (DICTATION-06, idea change 2026-12-11): its name, an audio player for its mp3 (`fileUrl`), and the list of its sentences. A click on a sentence plays that part of the mp3 from its start to its end time and pauses there (FR-86 rules). A dictation without timing shows "This dictation has no timing." and plays nothing. An unknown slug shows "Dictation not found.".
 
@@ -651,7 +652,7 @@ sequenceDiagram
 | UA-70 | Preview stores nothing in the database and nothing in the dictation folder. Exception (UA-73): the audio of a YouTube preview is kept in server memory for `PREVIEW_AUDIO_TTL_SECONDS` so the modal can play it. A file preview plays from the browser's own copy and is not sent back.                                                                                                                                                                                                                                  |
 | UA-71 | The public endpoints and the preview have no token and no rate limit in this release. They use the same Gemini key and quota as the admin. The limit question is OQ-29.                                                                                                                                                                                                                                                                                                                                                  |
 | UA-73 | The YouTube preview audio is kept only in memory (`PREVIEW_AUDIO_TTL_SECONDS`, default 1800). It is lost on a server restart, and a multi-instance deployment would need a shared store (OQ-31).                                                                                                                                                                                                                                                                                                                         |
-| UA-72 | The home dictation page is at `/dictation/<slug>` (idea change, 2026-12-11). Its path cannot clash with the static home routes (`/login`, `/signup`, `/profile`, `/activate`).                                                                                                                                                                                                                                                                                                                                           |
+| UA-72 | The home dictation page is removed for now (idea change, 2026-12-11) and will be added again at `/dictation/<slug>`. When added, its path cannot clash with the static home routes (`/login`, `/signup`, `/profile`, `/activate`).                                                                                                                                                                                                                                                                                                                                           |
 
 ## 9. Open Questions
 
