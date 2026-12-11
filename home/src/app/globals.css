@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens for the home site, from the Claude Design project "Slow English"
+ * (design system locpham-design-system, "Summer Ocean Breeze" palette).
+ * Light values are the theme defaults. Dark values override the same variables
+ * under [data-theme="dark"], which the theme toggle sets on <html>.
+ * Components use the utility classes these tokens generate (bg-page, text-body, …),
+ * never hex values.
+ */
+@theme {
+  /* surfaces */
+  --color-page: #f9fdf8;
+  --color-raised: #ffffff;
+  --color-sunken: #edf6eb;
+  --color-card: #ffffff;
+  --color-hover: #edf6eb;
+  --color-selected: #dceff0;
+  --color-inverse: #1d3557;
+
+  /* text */
+  --color-body: #1d3557;
+  --color-muted: #3a5272;
+  --color-subtle: #5a7089;
+  --color-faint: #93a3b5;
+  --color-reading: #34495f;
+  --color-on-inverse: #f9fdf8;
+  --color-link: #457b9d;
+  --color-link-hover: #1d3557;
+
+  /* lines and focus */
+  --color-default: #cfe0d6;
+  --color-strong: #a3bdc2;
+  --color-focus: #457b9d;
+  --color-highlight: #a8dadc;
+
+  /* accent (coral red) and semantic tones */
+  --color-accent: #d02f3c;
+  --color-accent-hover: #a8222e;
+  --color-accent-soft: #fbe1e3;
+  --color-on-accent: #ffffff;
+  --color-info: #457b9d;
+  --color-info-soft: #dceaf0;
+
+  /* type families: the next/font variables are set in layout.tsx */
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-geist), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SFMono-Regular", ui-monospace, monospace;
+
+  /* radii */
+  --radius-badge: 3px;
+  --radius-control: 6px;
+  --radius-card: 10px;
+}
+
+[data-theme="dark"] {
+  --color-page: #12223a;
+  --color-raised: #1d3557;
+  --color-sunken: #0c1829;
+  --color-card: #1d3557;
+  --color-hover: #264468;
+  --color-selected: #2b4f6e;
+  --color-inverse: #f1faee;
+
+  --color-body: #f1faee;
+  --color-muted: #c6dadb;
+  --color-subtle: #8fa8b9;
+  --color-faint: #5f7891;
+  --color-reading: #d9e4dd;
+  --color-on-inverse: #1d3557;
+  --color-link: #a8dadc;
+  --color-link-hover: #d2eeef;
+
+  --color-default: #2a4466;
+  --color-strong: #3d5d82;
+  --color-focus: #a8dadc;
+  --color-highlight: #2e5878;
+
+  --color-accent: #e63946;
+  --color-accent-hover: #ee5a65;
+  --color-accent-soft: #3d2436;
+  --color-on-accent: #ffffff;
+  --color-info: #a8dadc;
+  --color-info-soft: #22405e;
+}
+
+/* Blinking caret for the typing box: the underline is shown and hidden in steps. */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: #1d3557;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Every enabled button, icon buttons included, shows a pointer on hover. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the Claude Design project "Admin Dashboard Organic" (A-14).
+ * Values are the ones the rendered Dashboard uses. Change them here only.
+ */
+@theme {
+  --color-bg: #dfe3ec;
+  --color-surface: #eef1f6;
+  --color-text: #131720;
+  --color-accent: #103070;
+  --color-accent-2: #4a6390;
+  --color-divider: color-mix(in srgb, #131720 14%, transparent);
+
+  --color-neutral-100: #f4f6f9;
+  --color-neutral-200: #e6e9f0;
+  --color-neutral-300: #cfd4df;
+  --color-neutral-400: #adb3c2;
+  --color-neutral-500: #8a91a2;
+  --color-neutral-600: #6b7283;
+  --color-neutral-700: #4e5465;
+  --color-neutral-800: #343948;
+  --color-neutral-900: #131720;
+
+  --color-accent-100: #eef2fb;
+  --color-accent-200: #d6e0f5;
+  --color-accent-300: #b2c3e8;
+  --color-accent-400: #7f98cf;
+  --color-accent-500: #3f5ea3;
+  --color-accent-600: #1f3f85;
+  --color-accent-700: #103070;
+  --color-accent-800: #0c2456;
+  --color-accent-900: #08183a;
+
+  --color-accent-2-100: #eef3f8;
+  --color-accent-2-200: #d9e3ef;
+  --color-accent-2-300: #bccbdf;
+  --color-accent-2-400: #94a8c6;
+  --color-accent-2-500: #6e86ab;
+  --color-accent-2-600: #4a6390;
+  --color-accent-2-700: #374c72;
+  --color-accent-2-800: #263652;
+  --color-accent-2-900: #172134;
+
+  --font-heading: var(--font-noto-sans), system-ui, sans-serif;
+  --font-body: var(--font-noto-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: var(--color-accent-700);
+    text-underline-offset: 3px;
+  }
+
+  /* Claude Design "Admin Dashboard Organic": square corners everywhere. */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}

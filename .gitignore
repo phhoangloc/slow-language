@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Uploaded files (admin file feature, A-258)
+backend/public/file/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,99 @@
+// Prisma schema for the Backend API.
+// After changing models: npm run db:migrate (creates a migration), then npm run db:generate.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("admin")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  username      String         @unique @db.VarChar(50)
+  email         String         @unique @db.VarChar(255)
+  password      String         @db.VarChar(255)
+  active        Boolean        @default(false)
+  isBanned      Boolean        @default(false) @map("is_banned")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  profileChange ProfileChange?
+
+  @@map("user")
+}
+
+/// Pending profile change (USER-07). One row per user; the code is stored only as a bcrypt hash.
+model ProfileChange {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique @map("user_id")
+  username     String?  @db.VarChar(50)
+  email        String?  @db.VarChar(255)
+  codeHash     String   @map("code_hash") @db.VarChar(255)
+  passwordHash String?  @map("password_hash") @db.VarChar(255)
+  attempts     Int      @default(0)
+  expiresAt    DateTime @map("expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profile_change")
+}
+
+model StoredFile {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  slug      String   @unique @db.VarChar(255)
+  extension String   @db.VarChar(10)
+  mimeType  String   @map("mime_type") @db.VarChar(100)
+  sizeBytes Int      @map("size_bytes")
+  detail    String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("file")
+}
+
+/// A dictation (DICTATION-01): an mp3 with its subtitle. The mp3 is public at fileUrl (FR-76).
+model Dictation {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  slug      String   @unique @db.VarChar(255)
+  fileUrl   String   @map("file_url") @db.VarChar(500)
+  imageUrl  String?  @map("image_url") @db.VarChar(500)
+  subtitle  String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  blogs     Blog[]
+
+  @@map("dictation")
+}
+
+model Blog {
+  id          Int        @id @default(autoincrement())
+  name        String     @db.VarChar(255)
+  slug        String     @unique @db.VarChar(255)
+  detail      String     @db.Text
+  imageUrl    String?    @map("image_url") @db.VarChar(500)
+  dictationId Int?       @map("dictation_id")
+  dictation   Dictation? @relation(fields: [dictationId], references: [id], onDelete: SetNull)
+  category    String?    @db.VarChar(100)
+  keyword     String?    @db.VarChar(255)
+  description String?    @db.VarChar(500)
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  @@index([dictationId])
+  @@map("blog")
+}
